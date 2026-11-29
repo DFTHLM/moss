@@ -37,6 +37,9 @@ static const char *exception_names[32] = {
     "Reserved",                       // 31
 };
 
+#define ERR_EXT 0x01
+#define ERR_IDT 0x02
+#define ERR_LDT 0x04
 
 struct regs {
     uint32_t ds;

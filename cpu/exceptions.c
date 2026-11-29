@@ -16,23 +16,23 @@ void idt_init_exceptions(void)
 void selector_handler(uint32_t error) {
     // External:
     
-    if (error & 1) {
+    if (error & ERR_EXT) {
         dprintf("External; ");
     }
 
     // Tbl:
-    if (error & 0x1) {
+    if (error & ERR_IDT) {
         dprintf("IDT; ");
     } else {
-        if (error & 2) {
+        if (error & ERR_LDT) {
             dprintf("LDT; ");
         } else {
             dprintf("GDT; ");
         }
     }
 
-    uint32_t selector = error & 0x3;
-    dprintf("0x%x\n", selector);
+    uint32_t selector = (error >> 0x03) & 0x1FFF;
+    dprintf("Index 0x%x\n", selector);
 }
 
 void exception_handler(struct regs *r)
