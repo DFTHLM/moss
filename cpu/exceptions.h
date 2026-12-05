@@ -4,7 +4,8 @@
 #include <stdint.h>
 #include "IDT.h"
 #include "../drivers/PIC.h"
-#include "../drivers/qemu_debug.h"
+#include "../misc/printf.h"
+#include "../misc/qemu_debug.h"
 
 static const char *exception_names[32] = {
     "Division Error",                 // 0  #DE

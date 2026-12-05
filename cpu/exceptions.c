@@ -1,6 +1,5 @@
 #include "exceptions.h"
-
-// register handlers for all interrupts 0 to 31 (cpu interrupts)
+// register handlers for all exceptions
 
 void idt_init_exceptions(void)
 {
@@ -37,8 +36,13 @@ void selector_handler(uint32_t error) {
 
 void exception_handler(struct regs *r)
 {
-    const char *interrupt = exception_names[r->int_no]; 
-    dprintf("%s\n", interrupt);
+    const char *interrupt ;
+
+    if (r->int_no <= 32){
+        interrupt = exception_names[r->int_no]; 
+    }
+
+    dprintf("EXCEPTION %u: %s err=0x%x eip=0x%x\n", r->int_no, interrupt, r->err_code, r->eip);
     if (r->int_no >= 10 && r->int_no < 14) {
         selector_handler(r->err_code);
     }
