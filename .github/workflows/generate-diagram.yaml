@@ -1,0 +1,51 @@
+name: Generate PlantUML SVG
+
+on:
+  push:
+    branches:
+      - main
+
+# Required so the workflow can commit the generated SVG back to the repo
+permissions:
+  contents: write
+
+jobs:
+  build-diagram:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Java (Required for PlantUML)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Graphviz & PlantUML
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz plantuml
+
+      - name: Install Python dependencies
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Python script to generate .puml
+        run: make diag
+
+      - name: Commit and push generated SVG
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add diagram.svg
+          # Only commit if there are changes to avoid pipeline failure
+          git diff --staged --quiet || git commit -m "Auto-update diagram.svg"
+          git push
+
