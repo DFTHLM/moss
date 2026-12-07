@@ -3,7 +3,10 @@
 static int cursor_x = 0;
 static int cursor_y = 0;
 
-void move_cursor(int x, int y){
+static char line_buffer[LINE_MAX];
+static int len = 0;
+
+static void move_cursor(int x, int y){
     uint16_t pos = y * 80 + x;
 
     write_port(CURSOR_INDEX, 0x0F);
@@ -13,7 +16,7 @@ void move_cursor(int x, int y){
     write_port(CURSOR_DATA, (pos >> 8) & 0xFF);
 }
 
-void handle_backspace() {
+static void handle_backspace() {
     // if at top left, dont do anything
     if (cursor_x == 0 && cursor_y == 0) return;
     
@@ -33,9 +36,14 @@ void handle_backspace() {
 
     VGA_MEMORY[cursor_y * 80 + cursor_x] = (0x0F << 8) | 0;
     move_cursor(cursor_x, cursor_y);
+
+    if (len >= 0){
+        len--;
+        line_buffer[len] = 0;
+    }
 }
 
-void clear_vga_memory() {
+static void clear_vga_memory() {
     // just sets the entire vga memory too 0 and resets the cursor position
     // effectively clearing it
     int i = 0;
@@ -48,8 +56,8 @@ void clear_vga_memory() {
 }
 
 
-void putc(char c) {
-    VGA_MEMORY[cursor_y * 80 + cursor_x] = (0x0F << 8) | c;
+static void putc(char c) {
+    VGA_MEMORY[cursor_y * 80 + cursor_x] = (0x0F << 8) | (uint8_t) c;
 
     // keeping track of cursor x and y if i need it in the future
     // (just increments the y based on whether we are at the end of line)
@@ -63,36 +71,51 @@ void putc(char c) {
 
 }
 
-void puts(const char *str) {
+static void puts(const char *str) {
     while (*str != '\0') {
         putc(*str++);
     }
 }
 
-void handle_enter(void) { 
-    // could have done just memroy_index + 80 but this seems cleaner tbh
+static void putc_lb(char c){
+    if (len >= LINE_MAX - 1){
+        for (int i = 0; i < 80; i++) line_buffer[i] = 0;
+        len = 0;
+    }
+
+    line_buffer[len] = c;
+    len++;
+}
+
+static void handle_enter(void) { 
     cursor_y++; 
     cursor_x = 0;
-    puts("moss >> ");
+
+    line_buffer[len] = '\0';
+    //parse_commands(line_buffer);
 }
 
 // TODO: add either clearing the screen at bottom right or scrolling
 void tty_run(void){
     clear_vga_memory();
-    puts("moss >> ");
 
     while (1){
         int ch = keyboard_getch();
-        if (ch == '\n') {
+
+        if (ch == -1) {
+            asm volatile("sti; hlt");
+        } else if (ch == '\n') {
             handle_enter();
         } else if (ch == '\b') {
             handle_backspace();
         } else if (ch == '\t'){
-            for (int i = 0; i < 4; i++) putc(' ');
-        } else if (ch == -1) {
-            asm volatile("sti; hlt");
+            for (int i = 0; i < 4; i++){
+                putc(' ');
+                putc_lb(' ');
+            }
         } else {
             putc(ch);
+            putc_lb(ch);
         }
     }
 }
