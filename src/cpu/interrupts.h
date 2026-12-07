@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "../misc/qemu_printf.h"
-#include "../drivers/PIC.h"
+#include "PIC.h"
 #include "IDT.h"
 #include "../misc/regs.h"
 

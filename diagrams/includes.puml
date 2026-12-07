@@ -1,0 +1,61 @@
+@startuml
+skinparam linetype ortho
+
+package cpu {
+    class GDT {}
+    class IDT {}
+    class interrupts {}
+    class exceptions {}
+    class PIC {}
+}
+package misc {
+    class ringbuffer {}
+    class qemu_printf {}
+    class printf {}
+    class regs {}
+}
+package prog {
+    class prog {}
+}
+package drivers {
+    class tty {}
+    class keyboard {}
+}
+package kernel {
+}
+
+
+interrupts -d-> qemu_printf
+interrupts -d-> PIC
+interrupts -d-> IDT
+interrupts -d-> regs
+
+exceptions -d-> IDT
+exceptions -d-> qemu_printf
+exceptions -d-> regs
+
+
+
+qemu_printf -d-> printf
+
+
+
+
+tty -d-> keyboard
+
+keyboard -d-> interrupts
+keyboard -d-> PIC
+keyboard -d-> regs
+keyboard -d-> qemu_printf
+keyboard -d-> ringbuffer
+
+kernel -d-> keyboard
+kernel -d-> PIC
+kernel -d-> IDT
+kernel -d-> tty
+kernel -d-> GDT
+kernel -d-> exceptions
+kernel -d-> interrupts
+
+
+@enduml

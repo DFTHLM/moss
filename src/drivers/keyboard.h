@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 #include "../cpu/interrupts.h"
-#include "PIC.h"
+#include "../cpu/PIC.h"
 #include "../misc/regs.h"
 #include "../misc/qemu_printf.h"
 #include "../misc/ringbuffer.h"

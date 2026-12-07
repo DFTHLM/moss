@@ -3,8 +3,6 @@
 
 #include <stdint.h>
 #include "IDT.h"
-#include "../drivers/PIC.h"
-#include "../misc/printf.h"
 #include "../misc/qemu_printf.h"
 #include "../misc/regs.h"
 

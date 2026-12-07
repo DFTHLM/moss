@@ -2,7 +2,7 @@
 #define KERNEL_H
 
 #include "../drivers/keyboard.h"
-#include "../drivers/PIC.h"
+#include "../cpu/PIC.h"
 #include "../cpu/IDT.h"
 #include "../drivers/tty.h"
 #include "../cpu/GDT.h"
