@@ -25,5 +25,5 @@ Generate the package diagram:
 make diag
 ```
 
-## Current state:
+## Current arch state:
 ![moss include diagram](diagrams/includes.svg)
