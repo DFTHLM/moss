@@ -8,7 +8,7 @@ SRC_DIR = "/home/matej/projects/moss/src"
 files = []
 
 with open(os.path.join(OUTPUT_FILE), "w") as f:
-    f.write("@startuml\nskinparam linetype ortho\n\n")
+    f.write("@startuml\nskinparam linetype ortho\nskinparam backgroundColor white\n\n")
 
     for pkg in os.listdir(SRC_DIR):
         pkg_path = os.path.join(SRC_DIR, pkg)
@@ -43,4 +43,4 @@ with open(os.path.join(OUTPUT_FILE), "w") as f:
 
     f.write("\n@enduml")
 
-subprocess.run(["plantuml", OUTPUT_FILE], check=True)
+subprocess.run(["plantuml", "-tsvg", OUTPUT_FILE], check=True)

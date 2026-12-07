@@ -1,5 +1,6 @@
 @startuml
 skinparam linetype ortho
+skinparam backgroundColor white
 
 package cpu {
     class GDT {}
