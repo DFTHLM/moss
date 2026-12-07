@@ -1,4 +1,4 @@
-# moss - my os (that) sucks
+# moss
 
 A hobby x86 kernel built from scratch to poke around and learn how things work.
 
