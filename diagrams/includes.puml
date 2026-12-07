@@ -17,6 +17,7 @@ package misc {
 }
 package prog {
     class prog {}
+    class test {}
 }
 package drivers {
     class tty {}
@@ -41,6 +42,9 @@ qemu_printf -d-> printf
 
 
 
+
+test -d-> prog
+test -d-> exceptions
 
 tty -d-> keyboard
 
