@@ -1,4 +1,4 @@
-#include "qemu_debug.h"
+#include "qemu_printf.h"
 
 void dputc(char c){
     write_port(QEMU_PORT, c);

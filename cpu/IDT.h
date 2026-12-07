@@ -2,6 +2,7 @@
 #define IDT_H
 
 #include <stdint.h>
+
 #define IDT_SIZE 256
 
 struct idt_entry {

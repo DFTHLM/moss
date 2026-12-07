@@ -10,9 +10,9 @@ typedef struct {
     volatile int tail;
 } Buffer;
 
-int is_empty(Buffer *buffer);
-int is_full(Buffer *buffer);
-int pop(Buffer *buffer);
-int push(Buffer *buffer, int letter);
+int rb_is_empty(Buffer *buffer);
+int rb_is_full(Buffer *buffer);
+int rb_pop(Buffer *buffer);
+int rb_push(Buffer *buffer, int letter);
 
 #endif

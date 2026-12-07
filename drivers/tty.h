@@ -3,17 +3,14 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include "keyboard.h"
 
 extern void write_port(unsigned short port, char value);
 
 #define VGA_MEMORY ((uint16_t*)0xB8000)
-#define SCANCODE_MAX 256
+#define CURSOR_INDEX 0x3D4
+#define CURSOR_DATA 0x3D5
 
-typedef void (*key_handler_t)(void);
-
-char convert_scancode(unsigned char scancode);
-void init_tty();
-int tty_write(const char *str, int len);
-int tty_read(char *buf, int maxlen);
+void tty_run(void);
 
 #endif

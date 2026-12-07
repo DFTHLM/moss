@@ -1,38 +1,16 @@
 #include "tty.h"
 
-static const char scancode_to_ascii[128] = {
-    0,  27, '1','2','3','4','5','6','7','8','9','0','-','=', 0,
-    0,'q','w','e','r','t','y','u','i','o','p','[',']',0,
-    0, 'a','s','d','f','g','h','j','k','l',';','\'','`',
-    0,'\\','z','x','c','v','b','n','m',',','.','/', 0,
-    '*', 0, ' ', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-};
-
-static const char scancode_to_ascii_shift[128] = {
-    0,  27, '!','@','#','$','%','^','&','*','(',')','_','+',0,
-    0,'Q','W','E','R','T','Y','U','I','O','P','{','}',0,0,
-    'A','S','D','F','G','H','J','K','L',':','"','~',0,'|','Z','X','C','V',
-    'B','N','M','<','>','?',0,'*',0,' ',0
-};
-
-key_handler_t handlers[SCANCODE_MAX];
-
 static int cursor_x = 0;
 static int cursor_y = 0;
-static bool shift = false;
 
-void handle_shift_press(void)  { 
-    shift = true; 
-}
+void move_cursor(int x, int y){
+    uint16_t pos = y * 80 + x;
 
-void handle_shift_release(void){ 
-    shift = false; 
-}
+    write_port(CURSOR_INDEX, 0x0F);
+    write_port(CURSOR_DATA, pos & 0xFF);
 
-void handle_enter(void) { 
-    // could have done just memroy_index + 80 but this seems cleaner tbh
-    cursor_y++; 
-    cursor_x = 0;
+    write_port(CURSOR_INDEX, 0x0E);
+    write_port(CURSOR_DATA, (pos >> 8) & 0xFF);
 }
 
 void handle_backspace() {
@@ -53,7 +31,8 @@ void handle_backspace() {
         }
     }
 
-    VGA_MEMORY[cursor_y * 80 + cursor_x] = 0;
+    VGA_MEMORY[cursor_y * 80 + cursor_x] = (0x0F << 8) | 0;
+    move_cursor(cursor_x, cursor_y);
 }
 
 void clear_vga_memory() {
@@ -61,7 +40,7 @@ void clear_vga_memory() {
     // effectively clearing it
     int i = 0;
 	while(i < 80 * 25) {
-		VGA_MEMORY[i] = 0;
+		VGA_MEMORY[i] = (0x0F << 8) | 0;
 		i++;
 	}
     cursor_x = 0;
@@ -70,11 +49,7 @@ void clear_vga_memory() {
 
 
 void putc(char c) {
-    if (c == 0x0A){
-        handle_enter();
-        return;
-    }
-    VGA_MEMORY[cursor_y * 80 + cursor_x] = (0x70 << 8) | c;
+    VGA_MEMORY[cursor_y * 80 + cursor_x] = (0x0F << 8) | c;
 
     // keeping track of cursor x and y if i need it in the future
     // (just increments the y based on whether we are at the end of line)
@@ -84,45 +59,41 @@ void putc(char c) {
         cursor_x = 0;
     }
 
+    move_cursor(cursor_x, cursor_y);
+
 }
 
-void puts(const char *str, int len) {
-    int i = 0;
-    while (*str && i < len) {
+void puts(const char *str) {
+    while (*str != '\0') {
         putc(*str++);
-        i++;
     }
 }
 
-// the only functions exposed outside of this file are here
-
-char convert_scancode(unsigned char scancode) {
-    // if the key pressed is a special key handle it properly (so far only enter, shift and backspace work)
-    if (handlers[scancode]) {
-        handlers[scancode]();
-        return 0;
-        // else if the key is a normal key and not a break code, print it according to whether shift is pressed
-    } else if (scancode < 0x80) {
-        char c = shift ? scancode_to_ascii_shift[scancode] : scancode_to_ascii[scancode];
-        return c;
-    }
-
-    return 0;
+void handle_enter(void) { 
+    // could have done just memroy_index + 80 but this seems cleaner tbh
+    cursor_y++; 
+    cursor_x = 0;
+    puts("moss >> ");
 }
 
 // TODO: add either clearing the screen at bottom right or scrolling
-int tty_write(const char *str, int len) {
-    puts(str, len);
-    return len;
-}
-
-void init_tty() {
+void tty_run(void){
     clear_vga_memory();
+    puts("moss >> ");
 
-    handlers[0x2A] = handle_shift_press;
-    handlers[0x36] = handle_shift_press;
-    handlers[0xAA] = handle_shift_release;
-    handlers[0xB6] = handle_shift_release;
-    handlers[0x1C] = handle_enter;
-    handlers[0x0E] = handle_backspace;
+    while (1){
+        int ch = keyboard_getch();
+        if (ch == '\n') {
+            handle_enter();
+        } else if (ch == '\b') {
+            handle_backspace();
+        } else if (ch == '\t'){
+            for (int i = 0; i < 4; i++) putc(' ');
+        } else if (ch == -1) {
+            asm volatile("sti; hlt");
+        } else {
+            putc(ch);
+        }
+    }
 }
+

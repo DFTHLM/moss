@@ -7,5 +7,6 @@
 #include "../drivers/tty.h"
 #include "../cpu/GDT.h"
 #include "../cpu/exceptions.h"
+#include "../cpu/interrupts.h"
 
 #endif
