@@ -2,8 +2,8 @@ import os
 import re
 import subprocess
 
-OUTPUT_FILE = "/home/matej/projects/moss/diagrams/includes.puml"
-SRC_DIR = "/home/matej/projects/moss/src"
+OUTPUT_FILE = "./diagrams/includes.puml"
+SRC_DIR = "./src"
 
 files = []
 
