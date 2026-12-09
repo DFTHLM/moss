@@ -3,60 +3,67 @@ skinparam linetype ortho
 skinparam backgroundColor white
 
 package cpu {
-    class GDT {}
-    class IDT {}
-    class interrupts {}
-    class exceptions {}
-    class PIC {}
+    class "GDT" as GDT_f {}
+    class "IDT" as IDT_f {}
+    class "interrupts" as interrupts_f {}
+    class "exceptions" as exceptions_f {}
+    class "PIC" as PIC_f {}
 }
 package misc {
-    class ringbuffer {}
-    class qemu_printf {}
-    class printf {}
-    class regs {}
+    class "ringbuffer" as ringbuffer_f {}
+    class "qemu_printf" as qemu_printf_f {}
+    class "printf" as printf_f {}
+    class "regs" as regs_f {}
 }
 package prog {
-    class prog {}
+    class "prog" as prog_f {}
+    class "help" as help_f {}
 }
 package drivers {
-    class tty {}
-    class keyboard {}
+    class "tty" as tty_f {}
+    class "keyboard" as keyboard_f {}
 }
 package kernel {
+    class "kernel" as kernel_f {}
 }
 
 
-interrupts -d-> qemu_printf
-interrupts -d-> PIC
-interrupts -d-> IDT
-interrupts -d-> regs
+interrupts_f -d-> qemu_printf_f
+interrupts_f -d-> PIC_f
+interrupts_f -d-> IDT_f
+interrupts_f -d-> regs_f
 
-exceptions -d-> IDT
-exceptions -d-> qemu_printf
-exceptions -d-> regs
-
-
-
-qemu_printf -d-> printf
+exceptions_f -d-> IDT_f
+exceptions_f -d-> qemu_printf_f
+exceptions_f -d-> regs_f
 
 
 
+qemu_printf_f -d-> printf_f
 
-tty -d-> keyboard
 
-keyboard -d-> interrupts
-keyboard -d-> PIC
-keyboard -d-> regs
-keyboard -d-> qemu_printf
-keyboard -d-> ringbuffer
 
-kernel -d-> keyboard
-kernel -d-> PIC
-kernel -d-> IDT
-kernel -d-> tty
-kernel -d-> GDT
-kernel -d-> exceptions
-kernel -d-> interrupts
+
+help_f -d-> prog_f
+help_f -d-> tty_f
+
+tty_f -d-> keyboard_f
+tty_f -d-> prog_f
+
+keyboard_f -d-> interrupts_f
+keyboard_f -d-> PIC_f
+keyboard_f -d-> regs_f
+keyboard_f -d-> qemu_printf_f
+keyboard_f -d-> ringbuffer_f
+
+kernel_f -d-> keyboard_f
+kernel_f -d-> PIC_f
+kernel_f -d-> IDT_f
+kernel_f -d-> tty_f
+kernel_f -d-> GDT_f
+kernel_f -d-> exceptions_f
+kernel_f -d-> interrupts_f
+kernel_f -d-> help_f
 
 
 @enduml

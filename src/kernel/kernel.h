@@ -8,5 +8,6 @@
 #include "../cpu/GDT.h"
 #include "../cpu/exceptions.h"
 #include "../cpu/interrupts.h"
+#include "../prog/help.h"
 
 #endif

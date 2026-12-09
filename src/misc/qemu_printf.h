@@ -6,7 +6,6 @@
 
 #define QEMU_PORT 0xE9
 
-void dputc(char c);
 void dprintf(const char *str, ...);
 
 extern void write_port(unsigned short port, char value);

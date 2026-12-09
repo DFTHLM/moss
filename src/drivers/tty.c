@@ -37,7 +37,7 @@ static void handle_backspace() {
     VGA_MEMORY[cursor_y * 80 + cursor_x] = (0x0F << 8) | 0;
     move_cursor(cursor_x, cursor_y);
 
-    if (len >= 0){
+    if (len > 0){
         len--;
         line_buffer[len] = 0;
     }
@@ -71,10 +71,12 @@ static void putc(char c) {
 
 }
 
-static void puts(const char *str) {
-    while (*str != '\0') {
-        putc(*str++);
-    }
+void kprintf(const char *str, ...){
+    va_list ap;
+    va_start(ap, str);
+
+    fmt_vprint(putc, str, ap);
+    va_end(ap);
 }
 
 static void putc_lb(char c){
@@ -92,7 +94,20 @@ static void handle_enter(void) {
     cursor_x = 0;
 
     line_buffer[len] = '\0';
-    //parse_commands(line_buffer);
+    int result = pg_parse_commands(line_buffer);
+    if (result) {
+        kprintf("Command not found: %s", line_buffer);
+    }
+
+    cursor_y++; 
+    cursor_x = 0;
+
+    move_cursor(cursor_x, cursor_y);
+
+    len = 0;
+    for (int i = 0; i < LINE_MAX; i++){
+        line_buffer[i] = 0;
+    }
 }
 
 // TODO: add either clearing the screen at bottom right or scrolling

@@ -20,8 +20,7 @@ with open(os.path.join(OUTPUT_FILE), "w") as f:
             name, ext = os.path.splitext(fname)
             if ext == ".h":
                 files.append(os.path.join(pkg_path, fname))
-                if name != "kernel":
-                    f.write(f"    class {name} {{}}\n")
+                f.write(f"    class \"{name}\" as {name}_f {{}}\n")
         f.write("}\n")
 
     for file in files:
@@ -37,7 +36,7 @@ with open(os.path.join(OUTPUT_FILE), "w") as f:
             classname, _ = os.path.splitext(include)
             classname = classname.split('/')[-1]
 
-            f.write(f"{original} -d-> {classname}\n")
+            f.write(f"{original}_f -d-> {classname}_f\n")
 
         f.write('\n')
 

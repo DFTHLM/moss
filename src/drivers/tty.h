@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "keyboard.h"
+#include "../prog/prog.h"
 
 extern void write_port(unsigned short port, char value);
 
@@ -13,5 +14,6 @@ extern void write_port(unsigned short port, char value);
 #define LINE_MAX 80
 
 void tty_run(void);
+void kprintf(const char *str, ...);
 
 #endif

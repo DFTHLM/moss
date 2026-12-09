@@ -10,6 +10,7 @@ void kernel_main(void)
     idt_init_interrupts();
     // enable the irq only after idt has a way to handle the interrupt
     init_keyboard();
+    init_help();
 
     // enable interrupts after initializing the IDT and PIC so they dont recieve them sooner
     asm volatile("sti");
