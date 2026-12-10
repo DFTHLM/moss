@@ -10,6 +10,8 @@ extern kernel_main
 start:
   cli
   mov esp, stack_space + 0x4000
+  push ebx
+  push eax
   call kernel_main
   hlt
 

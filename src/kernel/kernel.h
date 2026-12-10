@@ -9,5 +9,6 @@
 #include "../cpu/exceptions.h"
 #include "../cpu/interrupts.h"
 #include "../prog/help.h"
+#include "../mem/PMM.h"
 
 #endif

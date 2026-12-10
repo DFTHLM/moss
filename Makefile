@@ -7,7 +7,7 @@ LDFLAGS = -m elf_i386 -T link.ld
 
 BUILD_DIR = build
 SRC_ROOT = src
-SRC_DIRS = $(addprefix $(SRC_ROOT)/, cpu drivers kernel misc prog)
+SRC_DIRS = $(addprefix $(SRC_ROOT)/, cpu drivers kernel misc prog mem)
 
 SRC_C = $(wildcard $(addsuffix /*.c, $(SRC_DIRS)))
 SRC_ASM = $(wildcard $(addsuffix /*.asm, $(SRC_DIRS)))

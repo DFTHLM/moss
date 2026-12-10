@@ -4,6 +4,7 @@ SECTIONS
 {
     . = 0x100000;
 
+    kernel_start = .;
     .text : { KEEP(*(.multiboot)) *(.text*) }
 
     .rodata : ALIGN(0x1000) {
@@ -18,5 +19,6 @@ SECTIONS
         *(.bss)
         *(COMMON)
     }
+    kernel_end = .;
 }
 

@@ -15,6 +15,9 @@ package misc {
     class "printf" as printf_f {}
     class "regs" as regs_f {}
 }
+package mem {
+    class "PMM" as PMM_f {}
+}
 package prog {
     class "prog" as prog_f {}
     class "help" as help_f {}
@@ -43,6 +46,8 @@ qemu_printf_f -d-> printf_f
 
 
 
+PMM_f -d-> qemu_printf_f
+
 
 help_f -d-> prog_f
 help_f -d-> tty_f
@@ -64,6 +69,7 @@ kernel_f -d-> GDT_f
 kernel_f -d-> exceptions_f
 kernel_f -d-> interrupts_f
 kernel_f -d-> help_f
+kernel_f -d-> PMM_f
 
 
 @enduml

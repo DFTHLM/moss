@@ -88,6 +88,11 @@ void fmt_vprint(putc_fn out, const char *str, va_list ap){
                 uint32_t num = va_arg(ap, uint32_t);
                 unsigned_handler(out, num, 16);
                 continue;
+            } else if (next == 'b'){
+                str += 2;
+                uint32_t num = va_arg(ap, uint32_t);
+                unsigned_handler(out, num, 2);
+                continue;
             }
         }
 

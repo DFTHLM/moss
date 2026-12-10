@@ -1,6 +1,6 @@
 #include "kernel.h"
 
-void kernel_main(void)
+void kernel_main(uint32_t magic, multiboot_info_t *mem_ptr)
 {
     // initialize everything
     init_gdt();
@@ -13,6 +13,7 @@ void kernel_main(void)
     init_help();
 
     // enable interrupts after initializing the IDT and PIC so they dont recieve them sooner
+    mi_print_info(mem_ptr);
     asm volatile("sti");
     tty_run();
 }
