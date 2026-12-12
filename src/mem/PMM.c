@@ -33,6 +33,10 @@ uint32_t mem_end(uint32_t start, uint32_t length){
 
 }
 
+int reserve_range(uint32_t address_start, uint32_t address_end){
+    uint32_t bitmap_start = kernel_end + 4;
+}
+
 void mem_print_info(multiboot_info_t *info){
     dprintf("Flags %b\n", info->flags);
     dprintf("memmap length: %u\n", info->mmap_length);
