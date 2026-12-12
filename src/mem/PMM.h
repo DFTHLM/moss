@@ -29,6 +29,6 @@ typedef struct {
 extern uint32_t kernel_start;
 extern uint32_t kernel_end;
 
-void mi_print_info(multiboot_info_t *info);
+void mem_print_info(multiboot_info_t *info);
 
 #endif

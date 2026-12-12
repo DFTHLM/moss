@@ -33,14 +33,18 @@ uint32_t mem_end(uint32_t start, uint32_t length){
 
 }
 
-void mi_print_info(multiboot_info_t *info){
+void mem_print_info(multiboot_info_t *info){
     dprintf("Flags %b\n", info->flags);
     dprintf("memmap length: %u\n", info->mmap_length);
-    dprintf("memmap address: %u\n", info->mmap_addr);
+    dprintf("memmap address: 0x%x\n", info->mmap_addr);
 
     dprintf("Kernel start: 0x%x, kernel end: 0x%x\n", &kernel_start, &kernel_end);
 
     uint32_t last_byte = mem_end(info->mmap_addr, info->mmap_length);
     dprintf("Memory end 0x%x\n", last_byte);
+    int bitmap_length_bits = last_byte / 4096;
+    dprintf("Overall pages in memory: %u\n", bitmap_length_bits);
+    int bitmap_length_pages = (((bitmap_length_bits + 7) / 8) + 4095) / 4096;
+    dprintf("Bitmap length (pages): %u\n", bitmap_length_pages);
 }
 

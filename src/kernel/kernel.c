@@ -13,7 +13,7 @@ void kernel_main(uint32_t magic, multiboot_info_t *mem_ptr)
     init_help();
 
     // enable interrupts after initializing the IDT and PIC so they dont recieve them sooner
-    mi_print_info(mem_ptr);
+    mem_print_info(mem_ptr);
     asm volatile("sti");
     tty_run();
 }

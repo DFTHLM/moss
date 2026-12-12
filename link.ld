@@ -8,17 +8,17 @@ SECTIONS
     .text : { KEEP(*(.multiboot)) *(.text*) }
 
     .rodata : ALIGN(0x1000) {
-        *(.rodata)
+        *(.rodata*)
     }
 
     .data : ALIGN(0x1000) {
-        *(.data)
+        *(.data*)
     }
 
     .bss : ALIGN(0x1000) {
-        *(.bss)
+        *(.bss*)
         *(COMMON)
     }
-    kernel_end = .;
+    kernel_end = ALIGN(0x1000);
 }
 
